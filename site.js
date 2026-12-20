@@ -13,7 +13,7 @@ if(!reduce&&matchMedia('(hover:hover)').matches){
 }
 // project filters
 const chips=document.querySelectorAll('.chips button');
-const CONAME={tcs:'my time at TCS',deeprunner:'my time at DeepRunner.AI',encap:'my time at Encap Techno',gna:'my time at GNA University'};
+const CONAME={tcs:'my time at TCS',deeprunner:'my time at DeepRunner.AI',encap:'my time at Encap Techno',gna:'my time at GNA University',cloudintern:'my AWS Cloud Trainee internship'};
 let cat='all',co='';
 const grid=document.querySelector('.cards');let divider=null;
 const feats=[...document.querySelectorAll('.feature[data-co]')],featAnchor=document.querySelector('.chips');
@@ -22,9 +22,9 @@ const applyF=()=>{
   let hitsShown=0,othersShown=0;
   document.querySelectorAll('.cards .card3d').forEach(c=>{
     const show=cat==='all'||c.dataset.k.split(' ').includes(cat);c.hidden=!show;
-    const hit=!!co&&c.dataset.co===co;c.classList.toggle('co-hit',hit);c.classList.toggle('co-dim',!!co&&!hit);
+    const hit=!!co&&(c.dataset.co||'').split(' ').includes(co);c.classList.toggle('co-hit',hit);c.classList.toggle('co-dim',!!co&&!hit);
     if(show){hit?hitsShown++:othersShown++}});
-  feats.forEach(f=>{const hit=!!co&&f.dataset.co===co,dim=!!co&&!hit;f.classList.toggle('co-hit',hit);f.classList.toggle('co-dim',dim);
+  feats.forEach(f=>{const hit=!!co&&(f.dataset.co||'').split(' ').includes(co),dim=!!co&&!hit;f.classList.toggle('co-hit',hit);f.classList.toggle('co-dim',dim);
     if(dim&&grid)grid.after(f);else if(featAnchor)featAnchor.before(f)});
   if(divider)divider.hidden=!co||!othersShown;
   const nb=document.getElementById('nextbtn');
@@ -32,7 +32,7 @@ const applyF=()=>{
     if(co){nb.textContent='See all projects ↑';nb.setAttribute('href','#top')}else{nb.textContent=nb.dataset.t;nb.setAttribute('href',nb.dataset.h)}}
   const bk=document.getElementById('coback');if(bk&&co)bk.setAttribute('href','experience.html#job-'+co);
   const bar=document.getElementById('cofilter');
-  if(bar){bar.hidden=!co;if(co){const n=[...document.querySelectorAll('.card3d,.feature[data-co]')].filter(x=>x.dataset.co===co).length;bar.querySelector('span').textContent=`${n} projects from ${CONAME[co]||co} are shown first, with all my other projects below.`}}
+  if(bar){bar.hidden=!co;if(co){const n=[...document.querySelectorAll('.card3d,.feature[data-co]')].filter(x=>(x.dataset.co||'').split(' ').includes(co)).length;bar.querySelector('span').textContent=`${n} projects from ${CONAME[co]||co} are shown first, with all my other projects below.`}}
 };
 chips.forEach(b=>b.addEventListener('click',()=>{chips.forEach(c=>c.setAttribute('aria-pressed',c===b));cat=b.dataset.f;applyF()}));
 const readHash=()=>{const m=location.hash.match(/^#co=([a-z]+)$/);if(m&&CONAME[m[1]]){co=m[1];history.replaceState(null,'',location.pathname)}applyF()};
