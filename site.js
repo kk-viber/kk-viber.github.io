@@ -15,16 +15,25 @@ if(!reduce&&matchMedia('(hover:hover)').matches){
 const chips=document.querySelectorAll('.chips button');
 const CONAME={tcs:'my time at TCS',deeprunner:'my time at DeepRunner.AI',encap:'my time at Encap Techno',gna:'my time at GNA University'};
 let cat='all',co='';
+const grid=document.querySelector('.cards');let divider=null;
+const feats=[...document.querySelectorAll('.feature[data-co]')],featAnchor=document.querySelector('.chips');
+if(grid){divider=document.createElement('div');divider.className='cdivider';divider.hidden=true;divider.textContent='Other projects';grid.appendChild(divider)}
 const applyF=()=>{
-  document.querySelectorAll('.cards .card3d').forEach(c=>{c.hidden=!((cat==='all'||c.dataset.k.split(' ').includes(cat))&&(!co||c.dataset.co===co))});
-  document.querySelectorAll('.feature[data-co]').forEach(f=>{f.hidden=!!co&&f.dataset.co!==co});
+  let hitsShown=0,othersShown=0;
+  document.querySelectorAll('.cards .card3d').forEach(c=>{
+    const show=cat==='all'||c.dataset.k.split(' ').includes(cat);c.hidden=!show;
+    const hit=!!co&&c.dataset.co===co;c.classList.toggle('co-hit',hit);c.classList.toggle('co-dim',!!co&&!hit);
+    if(show){hit?hitsShown++:othersShown++}});
+  feats.forEach(f=>{const hit=!!co&&f.dataset.co===co,dim=!!co&&!hit;f.classList.toggle('co-hit',hit);f.classList.toggle('co-dim',dim);
+    if(dim&&grid)grid.after(f);else if(featAnchor)featAnchor.before(f)});
+  if(divider)divider.hidden=!co||!othersShown;
   const bar=document.getElementById('cofilter');
-  if(bar){bar.hidden=!co;if(co){const n=[...document.querySelectorAll('.card3d,.feature[data-co]')].filter(x=>x.dataset.co===co).length;bar.querySelector('span').textContent=`Showing ${n} projects from ${CONAME[co]||co}.`}}
+  if(bar){bar.hidden=!co;if(co){const n=[...document.querySelectorAll('.card3d,.feature[data-co]')].filter(x=>x.dataset.co===co).length;bar.querySelector('span').textContent=`${n} projects from ${CONAME[co]||co} are shown first, with all my other projects below.`}}
 };
 chips.forEach(b=>b.addEventListener('click',()=>{chips.forEach(c=>c.setAttribute('aria-pressed',c===b));cat=b.dataset.f;applyF()}));
-const readHash=()=>{const m=location.hash.match(/^#co=([a-z]+)$/);co=m&&CONAME[m[1]]?m[1]:'';applyF()};
+const readHash=()=>{const m=location.hash.match(/^#co=([a-z]+)$/);if(m&&CONAME[m[1]]){co=m[1];history.replaceState(null,'',location.pathname)}applyF()};
 if(chips.length){readHash();addEventListener('hashchange',readHash);
-  const cl=document.getElementById('coclear');if(cl)cl.addEventListener('click',()=>{history.replaceState(null,'',location.pathname);co='';applyF()});}
+  const cl=document.getElementById('coclear');if(cl)cl.addEventListener('click',()=>{co='';applyF()});}
 // 3D book
 const bk=document.querySelector('.book3d'),stage=document.querySelector('.stage');
 if(bk&&stage){
