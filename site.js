@@ -82,12 +82,14 @@ if(graph){
 }
 }
 {
-// close an open story step by clicking anywhere on it (links still work)
-document.querySelectorAll('details.g-card').forEach(d=>d.addEventListener('click',e=>{
-  if(!d.open||e.target.closest('a,summary'))return;
-  if(getSelection&&String(getSelection()).length)return;
-  d.open=false;
+// story steps: one click opens a step, the next click anywhere on it closes it
+const setStep=(c,open)=>{c.classList.toggle('is-open',open);const t=c.querySelector('.g-txt');if(t)t.hidden=!open;const sb=c.querySelector('.g-sum');if(sb)sb.setAttribute('aria-expanded',open)};
+document.querySelectorAll('.g-card').forEach(c=>c.addEventListener('click',e=>{
+  if(e.target.closest('a'))return;
+  if(String(getSelection&&getSelection()).length&&!e.target.closest('.g-sum'))return;
+  setStep(c,!c.classList.contains('is-open'));
 }));
+window.__closeSteps=sel=>document.querySelectorAll(sel).forEach(c=>setStep(c,false));
 // keep the open/close-all button in step with the chapters
 const chs=[...document.querySelectorAll('.g-chap')],all=document.getElementById('expandall');
 const sync=()=>{if(all)all.textContent=chs.every(b=>b.getAttribute('aria-expanded')==='true')?'Close all chapters':'Open all chapters'};
@@ -96,7 +98,7 @@ sync();
 }
 {
 // closing a chapter also folds any open step inside it
-document.querySelectorAll('.g-chap').forEach(b=>b.addEventListener('click',()=>{if(b.getAttribute('aria-expanded')==='false')document.querySelectorAll(`.g-row[data-in="${b.dataset.ch}"] details[open]`).forEach(d=>d.open=false)}));
+document.querySelectorAll('.g-chap').forEach(b=>b.addEventListener('click',()=>{if(b.getAttribute('aria-expanded')==='false')window.__closeSteps(`.g-row[data-in="${b.dataset.ch}"] .g-card.is-open`)}));
 const all=document.getElementById('expandall');
-if(all)all.addEventListener('click',()=>{if(all.textContent.startsWith('Open'))document.querySelectorAll('.graph details[open]').forEach(d=>d.open=false)});
+if(all)all.addEventListener('click',()=>{if(all.textContent.startsWith('Open'))window.__closeSteps('.graph .g-card.is-open')});
 }
