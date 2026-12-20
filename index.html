@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Krishna Kumar (Kk)</title>
+<meta name="claude:search" content="A personal portfolio website for an AI engineer who builds agents, cloud infrastructure and automation. It shows his experience, projects, certifications and his published memoir, on a deep blue page with a drawing of an agent that turns findings into pull requests. A resume site, personal homepage or developer portfolio.">
+<meta name="description" content="Krishna Kumar (Kk): AI engineer building agents, cloud infrastructure and automation with human review built in.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a2540;--deep:#061a2e;--panel:#0f3052;--line:#1d4570;--ink:#ffffff;--soft:#b9cde3;--sky:#8fd3ff;--pink:#ff5c8a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--sky);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+nav{position:sticky;top:0;z-index:5;background:rgba(6,26,46,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:60px}
+nav b{font-weight:700;margin-right:auto;white-space:nowrap}
+nav .links{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none}
+nav .links a{color:var(--soft);text-decoration:none;font-size:15px;white-space:nowrap;padding:10px 0}
+nav .links a:hover{color:var(--ink)}
+header{background:var(--deep);border-bottom:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(40px,7vw,88px)}
+h1{font-weight:300;font-size:clamp(40px,6vw,64px);line-height:1.03;margin:0 0 16px;letter-spacing:-.02em}
+h1 span{color:var(--sky)}
+.lede{font-size:clamp(18px,2vw,21px);color:var(--soft);max-width:34em;margin:0 0 24px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:500;text-decoration:none;border:1px solid var(--sky);color:var(--ink)}
+.btn.main{background:var(--pink);border-color:var(--pink);color:#fff}
+.art{width:100%;height:auto;display:block}
+.art text{font-family:"Hanken Grotesk",sans-serif}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.stats div{padding:22px 16px 26px;border-right:1px solid var(--line)}
+.stats div:last-child{border-right:0}
+.stats strong{display:block;font-weight:300;font-size:clamp(30px,4vw,44px);line-height:1.1;color:var(--sky)}
+.stats span{color:var(--soft);font-size:15px}
+section{padding-block:clamp(48px,7vw,80px);border-bottom:1px solid var(--line)}
+section:nth-of-type(even){background:var(--deep)}
+h2{font-weight:300;font-size:clamp(30px,4vw,42px);line-height:1.1;margin:0 0 8px}
+.sub{color:var(--soft);margin:0 0 32px;max-width:44em}
+.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px}
+.about p{margin:0 0 14px}
+.focus{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.focus li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.focus b{color:var(--sky);display:block}
+.jobs{display:grid;gap:0}
+.job{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;padding:26px 0;border-top:1px solid var(--line)}
+.job:first-child{border-top:0}
+.when{color:var(--soft);font-size:15px}
+.when b{display:block;color:var(--ink);font-size:19px;font-weight:500}
+.job h3{margin:0 0 8px;font-size:19px;font-weight:500}
+.job ul{margin:0;padding-left:20px}
+.job li{margin:0 0 6px}
+.job li::marker{color:var(--pink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.card.lead{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;border-color:var(--sky)}
+.card h3{margin:0;font-size:20px;font-weight:500}
+.card p{margin:0;color:var(--soft)}
+.where{font-size:14px;color:var(--sky)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tags span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--soft)}
+.flow{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:s}
+.flow li{display:flex;gap:12px;align-items:baseline;background:var(--bg);border-radius:10px;padding:10px 14px;font-size:15px}
+.flow li::before{counter-increment:s;content:counter(s);color:var(--pink);font-weight:700}
+.skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:24px}
+.skills h3{margin:0 0 10px;font-size:17px;font-weight:500;color:var(--sky)}
+.skills p{margin:0;color:var(--soft)}
+.certs{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:10px 32px}
+.certs li{padding:12px 0;border-bottom:1px solid var(--line)}
+.certs b{font-weight:500}
+.certs em{font-style:normal;color:var(--pink);font-size:14px;margin-left:6px}
+.book{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.cover{aspect-ratio:2/3;border-radius:6px;background:linear-gradient(160deg,#ff5c8a 0%,#c8427a 40%,#3b2a7a 75%,#0a2540 100%);box-shadow:0 30px 60px rgba(0,0,0,.45);display:flex;flex-direction:column;justify-content:space-between;padding:22px 20px;max-width:260px}
+.cover b{font-size:30px;font-weight:300;line-height:1.05}
+.cover span{font-size:14px;opacity:.9}
+.book h3{font-size:clamp(26px,3vw,34px);font-weight:300;margin:0 0 10px}
+footer{background:var(--deep);padding-block:48px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+footer p{margin:0;color:var(--soft)}
+@media(max-width:860px){.hero,.about,.book,.card.lead{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:minmax(0,1fr);gap:8px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}.cover{max-width:200px}}
+@media(max-width:520px){nav b{display:none}nav .links{margin-left:0}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Krishna Kumar (Kk)</b><div class="links"><a href="#about">About</a><a href="#work">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#book">Book</a><a href="#contact">Contact</a></div></div></nav>
+
+<header>
+<div class="wrap hero">
+<div>
+<h1>Krishna Kumar <span>(Kk)</span></h1>
+<p class="lede">AI engineer. I build agents, cloud infrastructure and automation that real teams can trust, with guardrails and a human sign-off built in. Today I work on banking, financial services and insurance projects at TCS.</p>
+<div class="cta"><a class="btn main" href="#projects">See my work</a><a class="btn" href="https://github.com/kk-viber">GitHub</a></div>
+</div>
+<svg class="art" viewBox="0 0 560 420" role="img" aria-label="Drawing of an AI agent reading cloud signals, checking them against guardrails and opening a pull request that a person approves">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8fd3ff"/></marker>
+<radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff5c8a" stop-opacity=".45"/><stop offset="1" stop-color="#ff5c8a" stop-opacity="0"/></radialGradient>
+</defs>
+<g stroke="#1d4570" stroke-width="1">
+<path d="M0 60H560M0 140H560M0 220H560M0 300H560M0 380H560"/>
+<path d="M70 0V420M170 0V420M270 0V420M370 0V420M470 0V420"/>
+</g>
+<g font-size="13" fill="#b9cde3">
+<rect x="22" y="40" width="130" height="64" rx="10" fill="#0f3052" stroke="#8fd3ff"/>
+<text x="38" y="66" fill="#fff" font-size="15">Cloud account</text><text x="38" y="88">costs, configs</text>
+<rect x="22" y="178" width="130" height="64" rx="10" fill="#0f3052" stroke="#8fd3ff"/>
+<text x="38" y="204" fill="#fff" font-size="15">Security scans</text><text x="38" y="226">images, findings</text>
+<rect x="22" y="316" width="130" height="64" rx="10" fill="#0f3052" stroke="#8fd3ff"/>
+<text x="38" y="342" fill="#fff" font-size="15">Documents</text><text x="38" y="364">knowledge, tests</text>
+</g>
+<g fill="none" stroke="#8fd3ff" stroke-width="2" marker-end="url(#ah)">
+<path d="M152 72C200 72 200 196 236 204"/><path d="M152 210H234"/><path d="M152 348C200 348 200 226 236 218"/>
+<path d="M352 210H392"/>
+</g>
+<circle cx="294" cy="210" r="96" fill="url(#glow)"/>
+<circle cx="294" cy="210" r="56" fill="#ff5c8a"/>
+<circle cx="294" cy="210" r="56" fill="none" stroke="#fff" stroke-opacity=".5" stroke-dasharray="4 6"/>
+<text x="294" y="206" text-anchor="middle" fill="#fff" font-size="18" font-weight="700">Agent</text>
+<text x="294" y="226" text-anchor="middle" fill="#fff" font-size="12">reads, plans</text>
+<rect x="232" y="292" width="124" height="34" rx="17" fill="#061a2e" stroke="#ff5c8a"/>
+<text x="294" y="314" text-anchor="middle" fill="#fff" font-size="13">read-only guardrail</text>
+<path d="M294 266V292" stroke="#ff5c8a" stroke-width="2"/>
+<rect x="396" y="168" width="142" height="84" rx="12" fill="#ffffff"/>
+<text x="412" y="196" fill="#0a2540" font-size="15" font-weight="700">Pull request</text>
+<text x="412" y="218" fill="#0a2540" font-size="13">fix + saving + test</text>
+<text x="412" y="238" fill="#0a2540" font-size="13">draft, not applied</text>
+<path d="M467 252V300" stroke="#8fd3ff" stroke-width="2" fill="none" marker-end="url(#ah)"/>
+<rect x="404" y="304" width="126" height="44" rx="22" fill="#8fd3ff"/>
+<text x="467" y="331" text-anchor="middle" fill="#0a2540" font-size="14" font-weight="700">Human approves</text>
+</svg>
+</div>
+<div class="wrap stats">
+<div><strong>3+ years</strong><span>building AI and cloud systems</span></div>
+<div><strong>92%</strong><span>less testing time with TestLab</span></div>
+<div><strong>$2M</strong><span>in products clients bought</span></div>
+<div><strong>5</strong><span>countries of clients served</span></div>
+</div>
+</header>
+
+<section id="about"><div class="wrap about">
+<div>
+<h2>About me</h2>
+<p>I'm Krishna Kumar, and most people call me Kk. I started my career in business development, saw a slow manual process, and built an AI pipeline to fix it. That move took me into engineering, and I haven't looked back.</p>
+<p>Since then I have built products that clients bought, owned infrastructure and production at an early-stage startup, and worked directly with clients in Greece, Israel, the US, Canada and India. I like problems where the answer has to be both useful and safe: the agent does the legwork, and a person stays in charge of the decision.</p>
+<p>Outside work I write. My first book, a memoir, came out in 2026.</p>
+</div>
+<ul class="focus">
+<li><b>AI agents and RAG</b>Agents that read real systems, plan, and hand their work to people as reviewable changes.</li>
+<li><b>Cloud and infrastructure</b>AWS, containers, Terraform and CI/CD, from first deployment to production on-call.</li>
+<li><b>Quality and release gates</b>Evaluation platforms and test suites that decide whether a build is ready to ship.</li>
+<li><b>Client delivery</b>Scoping, demos and delivery with clients, a habit from my business development start.</li>
+</ul>
+</div></section>
+
+<section id="work"><div class="wrap">
+<h2>Experience</h2>
+<p class="sub">From business development to AI engineering, with ownership at every step.</p>
+<div class="jobs" id="jobs"></div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+<h2>Projects</h2>
+<p class="sub">What I've built, newest first. Client work is described without client details.</p>
+<div class="cards" id="cards">
+<article class="card lead">
+<div style="display:flex;flex-direction:column;gap:10px">
+<span class="where">Open source · 2026</span>
+<h3>aws-finops-agent</h3>
+<p>A read-only AWS cost audit that finds wasted spend (idle instances, unattached volumes, old disk types, idle load balancers, logs kept forever), estimates the monthly saving, and writes each fix as a small Terraform pull request for a person to review. It never changes AWS itself. On its sample account it finds 15 problems worth about $258 a month.</p>
+<div class="tags"><span>Python</span><span>AWS</span><span>Terraform</span><span>Claude</span><span>GitHub Actions</span><span>OIDC</span></div>
+<a href="https://github.com/kk-viber/aws-finops-agent">View on GitHub</a>
+</div>
+<ol class="flow">
+<li>Collect a snapshot with read-only API calls</li>
+<li>Run 11 cost checks, each one tested</li>
+<li>Rank findings and explain each fix</li>
+<li>Patch the matching Terraform resource</li>
+<li>Open a draft pull request for review</li>
+</ol>
+</article>
+</div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+<h2>Skills and certifications</h2>
+<p class="sub">The tools I reach for, and what I've studied.</p>
+<div class="skills" id="skills-list"></div>
+<h3 style="font-weight:300;font-size:26px;margin:48px 0 8px">Certifications and awards</h3>
+<ul class="certs" id="certs"></ul>
+</div></section>
+
+<section id="book"><div class="wrap book">
+<div class="cover" aria-hidden="true"><b>My First Straight Love</b><span>Krishna Kumar (Kk)</span></div>
+<div>
+<h2 style="margin-bottom:16px">I'm also an author</h2>
+<h3>My First Straight Love</h3>
+<p class="sub" style="margin-bottom:24px">My debut memoir, published in 2026 under my own name, Krishna Kumar (Kk). It's on Amazon in Kindle and paperback.</p>
+<a class="btn main" href="https://www.amazon.com/author/krishnakk">See it on my Amazon author page</a>
+</div>
+</div></section>
+
+<footer id="contact"><div class="wrap">
+<div><h2 style="margin-bottom:6px">Let's talk</h2><p>The best way to reach me or see my code is on GitHub.</p></div>
+<div class="cta"><a class="btn main" href="https://github.com/kk-viber">github.com/kk-viber</a><a class="btn" href="https://www.amazon.com/author/krishnakk">Amazon author page</a></div>
+</div></footer>
+
+<script>
+{
+const jobs=[
+{co:"Tata Consultancy Services",when:"Jul 2026 – present",role:"System Engineer (AI Engineer), BFSI",pts:[
+"Lead container delivery end to end for a banking, financial services and insurance client, from requirement to release.",
+"Curate secure base and golden container images, built through CI/CD pipelines with security scanning, so teams build on current, safe images.",
+"Designing an AI remediation agent that turns security findings into fix pull requests, with guardrails and human approval."]},
+{co:"DeepRunner.AI",when:"Dec 2025 – Jul 2026",role:"AI Quality Engineer, founding team",pts:[
+"As a founding team member, owned infrastructure, deployments and production operations for an AI-first ERP for Greek businesses.",
+"Built TestLab, an AI evaluation platform adopted as the official release gate, cutting testing time by 92% across 1,100+ queries and test cases.",
+"Delivered a regulatory test suite with a Greek financial data client, catching 3 compliance-critical errors before production.",
+"Built a product with a Greek shipping company, from requirements to delivery. The company bought it for about $1.5 million."]},
+{co:"Encap Techno",when:"Jun 2023 – Nov 2025",role:"Business Development Executive → AI Engineer",pts:[
+"Built an AI prospecting pipeline that cut manual research by 85% and earned my move into engineering.",
+"Built the cloud services business line from scratch and grew to manage a team of 7.",
+"Led the build and launch of Padaku.AI, taking the company from services only to a live product with paid subscriptions.",
+"Designed an enterprise RAG assistant (under NDA) that a client bought.",
+"Cut search latency by 30% with hybrid retrieval and deployment cycles by 40% with Docker, AWS ECS and CI/CD."]}];
+document.getElementById('jobs').innerHTML=jobs.map(j=>`<div class="job"><div class="when"><b>${j.co}</b>${j.when}</div><div><h3>${j.role}</h3><ul>${j.pts.map(p=>`<li>${p}</li>`).join('')}</ul></div></div>`).join('');
+
+const projects=[
+{t:"Golden image remediation agent",w:"TCS · BFSI client",d:"Keeps container images secure and current: scanning, rule-based fixes and AI-suggested pull requests that engineers approve.",tags:["Agents","Docker","CI/CD","Security scanning"]},
+{t:"TestLab",w:"DeepRunner.AI",d:"An AI evaluation platform with automated runs, human validation and cross-run regression diffs. Leadership adopted it as the release gate.",tags:["FastAPI","PostgreSQL","LLM-as-judge","Playwright"]},
+{t:"Shipping company product",w:"DeepRunner.AI · Greece",d:"Built with a Greek shipping company from requirements to delivery. The company bought it for about $1.5 million.",tags:["AI product","Client delivery"]},
+{t:"Enterprise RAG assistant (under NDA)",w:"Encap Techno",d:"An enterprise knowledge assistant with hybrid vector and keyword search, designed when Amazon Q Business was new. An industrial client bought it for about $500,000.",tags:["RAG","Hybrid search","AWS"]},
+{t:"Padaku.AI",w:"Encap Techno",d:"A multi-agent adaptive learning platform for students, launched as a live product with paid subscriptions.",tags:["Multi-agent","FastAPI","React","AWS"]},
+{t:"AI prospecting pipeline",w:"Encap Techno",d:"Web collection, cleaning, embeddings and vector search, so the sales team could research leads without waiting on developers.",tags:["Python","Selenium","Embeddings","Pinecone"]},
+{t:"MCP integrations for CRM and support",w:"Encap Techno",d:"Salesforce and Intercom integrations that let AI agents work with live CRM and support data. The Salesforce one was built during a hackathon.",tags:["MCP","Salesforce","Intercom"]},
+{t:"Contract management agents",w:"Encap Techno",d:"RAG agents with tool calling that detect contract conflicts and watch expiry dates, checked with task-specific accuracy metrics.",tags:["LangChain","RAG","Tool calling"]}];
+document.getElementById('cards').insertAdjacentHTML('beforeend',projects.map(p=>`<article class="card"><span class="where">${p.w}</span><h3>${p.t}</h3><p>${p.d}</p><div class="tags">${p.tags.map(x=>`<span>${x}</span>`).join('')}</div></article>`).join(''));
+
+const skills=[
+["AI and agents","Agentic AI, RAG, Claude, LangChain, LangGraph, LlamaIndex, MCP, tool calling, OpenAI API, evaluation and LLM-as-judge"],
+["Cloud","AWS (ECS, EKS, Lambda, S3, SQS, CloudWatch, Bedrock, OpenSearch), Azure, GCP"],
+["DevOps and security","Docker, Kubernetes, Terraform, GitHub Actions, CI/CD, security scanning, Linux, OpenTelemetry"],
+["Backend and data","Python, FastAPI, Django, REST APIs, SQL, PostgreSQL, DynamoDB, Pinecone, Chroma"],
+["Quality","Pytest, Playwright, SonarQube, release gates, regression testing"],
+["Languages","English (fluent), Hindi and Punjabi (native), French (beginner)"]];
+document.getElementById('skills-list').innerHTML=skills.map(s=>`<div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+
+const certs=[
+["Claude Certified Architect (Anthropic)","in progress"],
+["AWS Academy: Cloud Architecting",""],["AWS Academy: Cloud Developing",""],["AWS Academy: Cloud Security Foundations",""],
+["AWS Academy: Machine Learning for NLP",""],["AZ-305 Azure Architect Design prerequisites (Microsoft)",""],
+["Cloud Architecture: Advanced Concepts",""],["Introduction to Linux (edX)",""],["NASA Open Science 101",""],
+["Hackathon team captain, including one hosted by Google",""],["University delegate to the G20/S20 summit",""],
+["B.Tech, Computer Science and Engineering, GNA University (2024)",""]];
+document.getElementById('certs').innerHTML=certs.map(c=>`<li><b>${c[0]}</b>${c[1]?`<em>${c[1]}</em>`:''}</li>`).join('');
+}
+</script>
+</body>
+</html>
