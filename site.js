@@ -88,7 +88,13 @@ if(graph){
     const rows=[...graph.querySelectorAll('.g-row')].filter(r=>!r.hidden);
     const byK={};
     rows.forEach(r=>r.querySelectorAll('.seg').forEach(s=>{const k=s.style.getPropertyValue('--k').trim();(byK[k]=byK[k]||[]).push(s);s.classList.remove('s','e')}));
-    Object.entries(byK).forEach(([k,list])=>{if(k==='0')return;list[0].classList.add('s');list[list.length-1].classList.add('e')});
+    const live=new Set();rows.forEach(r=>{const nd=r.querySelector('.node');if(nd)live.add(nd.style.getPropertyValue('--k').trim())});
+    graph.querySelectorAll('.seg').forEach(x=>x.style.display='');
+    Object.entries(byK).forEach(([k,list])=>{if(k==='0')return;if(!live.has(k)){list.forEach(x=>x.style.display='none');return}
+      const first=list.findIndex(x=>x.parentElement.querySelector('.node')&&x.parentElement.querySelector('.node').style.getPropertyValue('--k').trim()===k);
+      let last=-1;list.forEach((x,i)=>{const nd=x.parentElement.querySelector('.node');if(nd&&nd.style.getPropertyValue('--k').trim()===k)last=i});
+      list.forEach((x,i)=>{if(i<first||i>last)x.style.display='none'});
+      list[first].classList.add('s');list[last].classList.add('e')});
   };
   relane();
   graph.addEventListener('click',e=>{if(e.target.closest('.g-chap'))requestAnimationFrame(relane)});
