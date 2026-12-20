@@ -330,3 +330,8 @@ h3{font-size:17px;margin-bottom:4px}
 .g-ch .g-chap{padding:7px 12px;margin:6px 0 2px}
 .g-chap .ct{font-size:clamp(14px,1.5vw,17px)}
 @media(max-width:760px){.job{grid-template-columns:minmax(0,1fr);gap:10px}}
+/* v19: hover label for the 3D git graph */
+.g3tip{position:absolute;z-index:3;pointer-events:none;max-width:240px;background:rgba(4,16,30,.92);border:1px solid var(--line);border-left:3px solid var(--c,#fff);border-radius:8px;padding:6px 10px;font-size:13px;line-height:1.35;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.g3tip span{display:block;color:var(--mute);font-size:11.5px}
+.g3tip b{font-weight:500;color:var(--ink)}
+.g3tip[hidden]{display:none}
