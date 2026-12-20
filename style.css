@@ -205,3 +205,24 @@ footer p{margin:0;color:var(--soft)}
 .postlink{display:inline-flex;align-items:center;min-height:40px;margin-top:8px;color:var(--sky);font-size:15px}
 .ticon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--pink),#7a4cff);margin-bottom:6px;transform:translateZ(20px)}
 .ticon svg{width:24px;height:24px;fill:#fff}
+/* v8: git-branch journey */
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 26px;font-size:14px;color:var(--soft)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:22px;height:4px;border-radius:2px;display:inline-block}
+.graph{--lw:30px;--n:7}
+.g-row{display:grid;grid-template-columns:calc(var(--lw)*var(--n)) minmax(0,1fr);gap:16px;align-items:stretch}
+.g-lanes{position:relative;min-height:100%}
+.seg{position:absolute;top:0;bottom:0;left:calc(var(--k)*var(--lw) + var(--lw)/2 - 1.5px);width:3px;background:var(--c);opacity:.75}
+.seg.s{top:50%;border-radius:3px 3px 0 0}
+.seg.s::before{content:"";position:absolute;top:-2px;right:1px;width:calc(var(--k)*var(--lw));height:16px;border-top:3px solid var(--c);border-right:0;border-top-left-radius:16px;transform:translateX(0)}
+.seg.e{bottom:50%}
+.seg.e::after{content:"";position:absolute;bottom:-2px;right:1px;width:calc(var(--k)*var(--lw));height:16px;border-bottom:3px solid var(--c);border-bottom-left-radius:16px}
+.node{position:absolute;top:50%;left:calc(var(--k)*var(--lw) + var(--lw)/2);width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:var(--deep);border:3px solid var(--c);display:grid;place-items:center;z-index:2;box-shadow:0 0 14px color-mix(in srgb,var(--c) 50%,transparent)}
+.node svg{width:15px;height:15px;fill:var(--c)}
+.g-card{margin:8px 0;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--c);border-radius:14px;padding:14px 18px}
+.g-card h3{margin:2px 0 4px;font-size:18px}
+.g-card p{margin:0;color:var(--soft);font-size:16px}
+.g-meta{font-size:13px;color:var(--c)}
+.g-ch .g-chap{padding:26px 0 8px;font-size:clamp(22px,2.6vw,30px);font-weight:300;color:var(--ink)}
+.g-chap span{display:block;font-size:13px;color:var(--gold);font-weight:500;letter-spacing:.02em}
+@media(max-width:700px){.graph{--lw:15px}.node{width:22px;height:22px;margin:-11px 0 0 -11px;border-width:2px}.node svg{width:11px;height:11px}.g-row{gap:10px}.seg{width:2px}}
