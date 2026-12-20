@@ -434,3 +434,8 @@ a.pcardx:hover{border-color:var(--sky);transform:translateY(-2px)}
 .px-img.fit{background:#fff}
 .px-img.fit img{object-fit:contain;padding:10px;box-sizing:border-box}
 a.pcardx:hover .px-img img{transform:scale(1.04)}
+/* v35: no lingering hover box after closing (sticky hover on phones) */
+.g-card:hover{background:transparent}
+.g-card.is-open:hover{background:rgba(13,42,71,.6)}
+@media(hover:hover){.g-card:not(.is-open) .g-sum:hover b{color:var(--sky)}}
+@media(hover:none){.g-ch .g-chap:hover{background:rgba(13,42,71,.55);border-color:var(--line)}}
