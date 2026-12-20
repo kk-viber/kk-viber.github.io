@@ -369,3 +369,12 @@ h3{font-size:17px;margin-bottom:4px}
 .g-card .g-sum{appearance:none;-webkit-appearance:none;background:none;border:0;margin:0;color:inherit;font:inherit;text-align:left;width:100%;box-sizing:border-box;cursor:pointer;display:flex}
 .g-card .g-sum:focus-visible{outline:2px solid var(--pink);outline-offset:-2px}
 .g-card .g-txt[hidden]{display:none!important}
+/* v25: latest highlight */
+.hl-wrap{padding-block:22px 0}
+.highlight{display:flex;gap:16px;align-items:center;padding:16px 20px;border-radius:14px;border:1px solid var(--gold);background:linear-gradient(120deg,rgba(255,210,122,.14),rgba(255,92,138,.10) 60%,rgba(13,42,71,.6));box-shadow:0 0 0 1px rgba(255,210,122,.08),0 10px 30px rgba(0,0,0,.25)}
+.hl-icon{flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;color:var(--gold);border:1px solid rgba(255,210,122,.5);background:rgba(255,210,122,.08)}
+.hl-icon svg{width:24px;height:24px}
+.hl-kicker{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--gold)}
+.hl-title{margin:2px 0;font-size:clamp(17px,2vw,21px);font-weight:500;color:var(--ink)}
+.hl-title b{color:var(--gold);font-weight:600}
+.hl-sub{margin:0;color:var(--soft);font-size:14px}
