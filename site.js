@@ -116,3 +116,7 @@ document.querySelectorAll('.g-chap').forEach(b=>b.addEventListener('click',()=>{
 const all=document.getElementById('expandall');
 if(all)all.addEventListener('click',()=>{if(all.textContent.startsWith('Open'))window.__closeSteps('.graph .g-card.is-open')});
 }
+{
+// project cards: Read more
+document.querySelectorAll('.more-btn').forEach(b=>b.addEventListener('click',()=>{const m=b.nextElementSibling;const open=m.hidden;m.hidden=!open;b.setAttribute('aria-expanded',open);b.textContent=open?'Show less':'Read more'}));
+}

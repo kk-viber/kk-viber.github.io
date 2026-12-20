@@ -419,3 +419,8 @@ a.pcardx:hover{border-color:var(--sky);transform:translateY(-2px)}
 .coback{color:var(--sky);font-size:13.5px;text-decoration:none;margin-left:auto}
 .coback:hover{text-decoration:underline}
 [id^="job-"]{scroll-margin-top:90px}
+/* v33: read more on project cards */
+.more-btn{display:inline;background:none;border:0;padding:0;margin-left:4px;color:var(--sky);font:inherit;font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.card3d .more{display:block;margin-top:8px;font-size:13.5px;line-height:1.5}
+.card3d .more[hidden]{display:none}
+.card3d .more b{color:var(--ink);font-weight:500}
