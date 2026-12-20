@@ -241,7 +241,7 @@ const projects=[
 document.getElementById('cards').insertAdjacentHTML('beforeend',projects.map(p=>`<article class="card"><span class="where">${p.w}</span><h3>${p.t}</h3><p>${p.d}</p><div class="tags">${p.tags.map(x=>`<span>${x}</span>`).join('')}</div></article>`).join(''));
 
 const skills=[
-["AI and agents","Agentic AI, RAG, Claude, LangChain, LangGraph, LlamaIndex, MCP, tool calling, OpenAI API, evaluation and LLM-as-judge"],
+["AI and agents","Agentic AI, RAG, LangChain, LangGraph, LlamaIndex, MCP, tool calling, OpenAI API, evaluation and LLM-as-judge"],
 ["Cloud","AWS (ECS, EKS, Lambda, S3, SQS, CloudWatch, Bedrock, OpenSearch), Azure, GCP"],
 ["DevOps and security","Docker, Kubernetes, Terraform, GitHub Actions, CI/CD, security scanning, Linux, OpenTelemetry"],
 ["Backend and data","Python, FastAPI, Django, REST APIs, SQL, PostgreSQL, DynamoDB, Pinecone, Chroma"],
@@ -250,7 +250,6 @@ const skills=[
 document.getElementById('skills-list').innerHTML=skills.map(s=>`<div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
 
 const certs=[
-["Claude Certified Architect (Anthropic)","in progress"],
 ["AWS Academy: Cloud Architecting",""],["AWS Academy: Cloud Developing",""],["AWS Academy: Cloud Security Foundations",""],
 ["AWS Academy: Machine Learning for NLP",""],["AZ-305 Azure Architect Design prerequisites (Microsoft)",""],
 ["Cloud Architecture: Advanced Concepts",""],["Introduction to Linux (edX)",""],["NASA Open Science 101",""],
