@@ -203,3 +203,5 @@ footer p{margin:0;color:var(--soft)}
 .post iframe{width:100%;height:560px;border:0;border-radius:12px;background:#fff;margin-top:8px}
 @media(prefers-reduced-motion:reduce){.pcard{animation:none}}
 .postlink{display:inline-flex;align-items:center;min-height:40px;margin-top:8px;color:var(--sky);font-size:15px}
+.ticon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--pink),#7a4cff);margin-bottom:6px;transform:translateZ(20px)}
+.ticon svg{width:24px;height:24px;fill:#fff}
