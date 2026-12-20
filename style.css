@@ -260,3 +260,4 @@ footer p{margin:0;color:var(--soft)}
 .seg.s::before,.seg.e::after{height:10px;border-width:2px}
 @media(max-width:700px){.graph{--lw:9px}.node{width:14px;height:14px;margin:-7px 0 0 -7px}.node svg{display:none}}
 #journey>.wrap{max-width:900px}
+.card3d[hidden],.g-row[hidden],[hidden]{display:none!important}
