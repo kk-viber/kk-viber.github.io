@@ -269,3 +269,6 @@ footer p{margin:0;color:var(--soft)}
 .g-chap span{display:inline-block;margin:0;order:2;font-size:12px;color:var(--gold);white-space:nowrap}
 .g-chap .ct{order:1;font-size:clamp(16px,1.8vw,20px)}
 .g-chap::after{order:3}.g-ch .g-chap{justify-content:flex-start;text-align:left}
+/* v16: open steps close on click anywhere */
+.g-card[open] p{cursor:pointer}
+.g-card summary::after{font-size:18px;line-height:1;padding:0 2px}

@@ -74,3 +74,16 @@ if(graph){
   const all=document.getElementById('expandall');if(all)all.addEventListener('click',()=>requestAnimationFrame(relane));
 }
 }
+{
+// close an open story step by clicking anywhere on it (links still work)
+document.querySelectorAll('details.g-card').forEach(d=>d.addEventListener('click',e=>{
+  if(!d.open||e.target.closest('a,summary'))return;
+  if(getSelection&&String(getSelection()).length)return;
+  d.open=false;
+}));
+// keep the open/close-all button in step with the chapters
+const chs=[...document.querySelectorAll('.g-chap')],all=document.getElementById('expandall');
+const sync=()=>{if(all)all.textContent=chs.every(b=>b.getAttribute('aria-expanded')==='true')?'Close all chapters':'Open all chapters'};
+chs.forEach(b=>b.addEventListener('click',()=>requestAnimationFrame(sync)));
+sync();
+}
