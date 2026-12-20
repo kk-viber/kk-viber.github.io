@@ -59,3 +59,18 @@ chs.forEach(b=>b.addEventListener('click',()=>set(b,b.getAttribute('aria-expande
 const all=document.getElementById('expandall');
 if(all)all.addEventListener('click',()=>{const open=all.textContent.startsWith('Open');chs.forEach(b=>set(b,open));all.textContent=open?'Close all chapters':'Open all chapters'});
 }
+{
+// keep git-map lanes connected across collapsed chapters
+const graph=document.querySelector('.graph');
+if(graph){
+  const relane=()=>{
+    const rows=[...graph.querySelectorAll('.g-row')].filter(r=>!r.hidden);
+    const byK={};
+    rows.forEach(r=>r.querySelectorAll('.seg').forEach(s=>{const k=s.style.getPropertyValue('--k').trim();(byK[k]=byK[k]||[]).push(s);s.classList.remove('s','e')}));
+    Object.entries(byK).forEach(([k,list])=>{if(k==='0')return;list[0].classList.add('s');list[list.length-1].classList.add('e')});
+  };
+  relane();
+  graph.addEventListener('click',e=>{if(e.target.closest('.g-chap'))requestAnimationFrame(relane)});
+  const all=document.getElementById('expandall');if(all)all.addEventListener('click',()=>requestAnimationFrame(relane));
+}
+}
