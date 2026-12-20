@@ -261,3 +261,10 @@ footer p{margin:0;color:var(--soft)}
 @media(max-width:700px){.graph{--lw:9px}.node{width:14px;height:14px;margin:-7px 0 0 -7px}.node svg{display:none}}
 #journey>.wrap{max-width:900px}
 .card3d[hidden],.g-row[hidden],[hidden]{display:none!important}
+/* v14: obvious chapter toggles */
+.g-ch .g-chap{display:flex;align-items:center;gap:12px;width:100%;margin:10px 0 4px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:rgba(13,42,71,.55);transition:background .2s,border-color .2s}
+.g-ch .g-chap:hover{background:var(--panel);border-color:var(--sky)}
+.g-chap::after{content:"";margin-left:auto;width:10px;height:10px;border-right:2px solid var(--sky);border-bottom:2px solid var(--sky);transform:rotate(-45deg);transition:transform .2s;flex:none}
+.g-chap[aria-expanded=true]::after{content:"";transform:rotate(45deg)}
+.g-chap span{display:inline-block;margin:0;order:2;font-size:12px;color:var(--gold);white-space:nowrap}
+.g-chap .ct{order:1;font-size:clamp(16px,1.8vw,20px)}
