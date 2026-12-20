@@ -349,3 +349,10 @@ h3{font-size:17px;margin-bottom:4px}
 .g-row:not(.g-ch) .seg.s{top:16px}
 .g-row:not(.g-ch) .seg.e{bottom:calc(100% - 16px)}
 @media(max-width:700px){.g-card summary b{white-space:normal}.g-card p{padding-left:10px}.g-card summary{padding:4px 8px}}
+/* v22: line icons that match the site, five explore tiles */
+.ticon{width:40px;height:40px;border-radius:10px;background:rgba(143,211,255,.08);border:1px solid var(--line);color:var(--sky);transition:color .2s,border-color .2s}
+.ticon svg{width:22px;height:22px;fill:none}
+.tile:hover .ticon{color:var(--pink);border-color:var(--pink)}
+@media(min-width:980px){.tiles{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.stats strong{font-size:clamp(24px,3vw,34px)}
+.stats span{display:block;line-height:1.35;margin-top:4px}
