@@ -147,3 +147,26 @@ footer p{margin:0;color:var(--soft)}
 .links svg{width:18px;height:18px;fill:currentColor}
 .next{display:flex;justify-content:flex-end;margin-top:40px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+/* v3 additions */
+.brand img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid var(--pink)}
+.avatar{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid var(--pink);box-shadow:0 0 0 6px rgba(255,92,138,.18),0 20px 40px rgba(0,0,0,.4);margin-bottom:18px}
+.logo{width:56px;height:56px;border-radius:12px;background:#fff;object-fit:contain;flex:none}
+.when .co{display:flex;gap:14px;align-items:center;margin-bottom:8px}
+.when small{display:block;color:var(--mute);font-size:14px}
+.flag{width:42px;height:28px;border-radius:4px;display:block;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.embeds{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:20px}
+.embed{background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.embed iframe{width:100%;height:620px;border:0;display:block}
+.embed figcaption{background:var(--panel);color:var(--soft);font-size:14px;padding:10px 14px}
+.article img{border-radius:10px;aspect-ratio:16/9;object-fit:cover;width:100%;margin-bottom:6px}
+.article .date{color:var(--mute);font-size:14px}
+.bdg img{width:120px;height:120px;object-fit:contain;transform:translateZ(30px);border-radius:12px;background:#fff;padding:6px}
+.certlist{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.certlist li{padding:12px 0;border-bottom:1px solid var(--line)}.certlist span{display:block;color:var(--mute);font-size:14px}
+.skillicons{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.skillicons span{display:inline-flex;align-items:center;gap:8px;background:rgba(4,16,30,.6);border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 6px;font-size:14px;color:var(--ink)}
+.skillicons img{width:22px;height:22px;background:#fff;border-radius:50%;padding:2px}
+.edu{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,32px)}
+.edu .logo{width:84px;height:84px}
+.edu ul{margin:8px 0 0;padding-left:20px}.edu li{margin-bottom:6px}.edu li::marker{color:var(--pink)}
+@media(max-width:600px){.edu{grid-template-columns:minmax(0,1fr)}}
