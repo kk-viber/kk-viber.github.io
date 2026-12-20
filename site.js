@@ -27,13 +27,18 @@ const applyF=()=>{
   feats.forEach(f=>{const hit=!!co&&f.dataset.co===co,dim=!!co&&!hit;f.classList.toggle('co-hit',hit);f.classList.toggle('co-dim',dim);
     if(dim&&grid)grid.after(f);else if(featAnchor)featAnchor.before(f)});
   if(divider)divider.hidden=!co||!othersShown;
+  const nb=document.getElementById('nextbtn');
+  if(nb){if(!nb.dataset.t){nb.dataset.t=nb.textContent;nb.dataset.h=nb.getAttribute('href')}
+    if(co){nb.textContent='See all projects ↑';nb.setAttribute('href','#top')}else{nb.textContent=nb.dataset.t;nb.setAttribute('href',nb.dataset.h)}}
+  const bk=document.getElementById('coback');if(bk&&co)bk.setAttribute('href','experience.html#job-'+co);
   const bar=document.getElementById('cofilter');
   if(bar){bar.hidden=!co;if(co){const n=[...document.querySelectorAll('.card3d,.feature[data-co]')].filter(x=>x.dataset.co===co).length;bar.querySelector('span').textContent=`${n} projects from ${CONAME[co]||co} are shown first, with all my other projects below.`}}
 };
 chips.forEach(b=>b.addEventListener('click',()=>{chips.forEach(c=>c.setAttribute('aria-pressed',c===b));cat=b.dataset.f;applyF()}));
 const readHash=()=>{const m=location.hash.match(/^#co=([a-z]+)$/);if(m&&CONAME[m[1]]){co=m[1];history.replaceState(null,'',location.pathname)}applyF()};
-if(chips.length){readHash();addEventListener('hashchange',readHash);
-  const cl=document.getElementById('coclear');if(cl)cl.addEventListener('click',()=>{co='';applyF()});}
+if(chips.length){const nb0=document.getElementById('nextbtn');if(nb0)nb0.addEventListener('click',e=>{if(co){e.preventDefault();co='';applyF();scrollTo({top:0,behavior:'smooth'})}});
+readHash();addEventListener('hashchange',readHash);
+  const cl=document.getElementById('coclear');if(cl)cl.addEventListener('click',()=>{co='';applyF();scrollTo({top:0,behavior:'smooth'})});}
 // 3D book
 const bk=document.querySelector('.book3d'),stage=document.querySelector('.stage');
 if(bk&&stage){

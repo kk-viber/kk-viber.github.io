@@ -414,3 +414,8 @@ a.pcardx:hover{border-color:var(--sky);transform:translateY(-2px)}
 .pcardx.gold{border-color:var(--gold);background:linear-gradient(140deg,rgba(255,210,122,.16),var(--panel) 70%)}
 .pcardx.gold .px-ic{background:rgba(255,210,122,.18)}
 .pcardx.gold .px-ic svg{fill:var(--gold)}
+/* v29: previous / next on every page */
+.pagenav{justify-content:space-between;gap:10px;flex-wrap:wrap}
+.coback{color:var(--sky);font-size:13.5px;text-decoration:none;margin-left:auto}
+.coback:hover{text-decoration:underline}
+[id^="job-"]{scroll-margin-top:90px}
