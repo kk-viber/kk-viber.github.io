@@ -33,3 +33,22 @@ if(bk&&stage){
   requestAnimationFrame(tick);
 }
 }
+{
+// 3D photo + lightbox
+const ph=document.getElementById('photo'),lb=document.getElementById('lightbox');
+if(ph&&lb){
+  const card=ph.querySelector('.pcard');
+  if(matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    ph.addEventListener('pointermove',e=>{const r=ph.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;card.style.transform=`rotateX(${(.5-y)*28}deg) rotateY(${(x-.5)*28}deg)`;card.style.setProperty('--gx',x*100+'%');card.style.setProperty('--gy',y*100+'%')});
+    ph.addEventListener('pointerleave',()=>{card.style.transform=''});
+  }
+  const open=()=>{lb.hidden=false;lb.querySelector('.lbclose').focus()};
+  const close=()=>{lb.hidden=true;ph.focus()};
+  ph.addEventListener('click',open);
+  lb.addEventListener('click',close);
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden)close()});
+}
+// load LinkedIn posts only when opened
+document.querySelectorAll('details.post').forEach(d=>d.addEventListener('toggle',()=>{const f=d.querySelector('iframe');if(d.open&&f&&!f.src)f.src=f.dataset.src}));
+}
+document.querySelectorAll('[data-u][data-d]').forEach(a=>{const m=a.dataset.u+'@'+a.dataset.d;a.href='mailto:'+m;if(a.classList.contains('idmail'))a.textContent=m});
