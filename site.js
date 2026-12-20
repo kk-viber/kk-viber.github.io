@@ -52,3 +52,10 @@ if(ph&&lb){
 document.querySelectorAll('details.post').forEach(d=>d.addEventListener('toggle',()=>{const f=d.querySelector('iframe');if(d.open&&f&&!f.src)f.src=f.dataset.src}));
 }
 document.querySelectorAll('[data-u][data-d]').forEach(a=>{const m=a.dataset.u+'@'+a.dataset.d;a.href='mailto:'+m;if(a.classList.contains('idmail'))a.textContent=m});
+{
+const chs=document.querySelectorAll('.g-chap');
+const set=(b,open)=>{b.setAttribute('aria-expanded',open);document.querySelectorAll(`.g-row[data-in="${b.dataset.ch}"]`).forEach(r=>r.hidden=!open)};
+chs.forEach(b=>b.addEventListener('click',()=>set(b,b.getAttribute('aria-expanded')!=='true')));
+const all=document.getElementById('expandall');
+if(all)all.addEventListener('click',()=>{const open=all.textContent.startsWith('Open');chs.forEach(b=>set(b,open));all.textContent=open?'Close all chapters':'Open all chapters'});
+}
