@@ -87,3 +87,9 @@ const sync=()=>{if(all)all.textContent=chs.every(b=>b.getAttribute('aria-expande
 chs.forEach(b=>b.addEventListener('click',()=>requestAnimationFrame(sync)));
 sync();
 }
+{
+// closing a chapter also folds any open step inside it
+document.querySelectorAll('.g-chap').forEach(b=>b.addEventListener('click',()=>{if(b.getAttribute('aria-expanded')==='false')document.querySelectorAll(`.g-row[data-in="${b.dataset.ch}"] details[open]`).forEach(d=>d.open=false)}));
+const all=document.getElementById('expandall');
+if(all)all.addEventListener('click',()=>{if(all.textContent.startsWith('Open'))document.querySelectorAll('.graph details[open]').forEach(d=>d.open=false)});
+}
