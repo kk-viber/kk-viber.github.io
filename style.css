@@ -272,3 +272,5 @@ footer p{margin:0;color:var(--soft)}
 /* v16: open steps close on click anywhere */
 .g-card[open] p{cursor:pointer}
 .g-card summary::after{font-size:18px;line-height:1;padding:0 2px}
+/* v17: whole site at 80% of its earlier size (Kk, Dec 20) */
+html{zoom:.8}
