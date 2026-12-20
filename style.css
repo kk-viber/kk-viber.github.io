@@ -424,3 +424,13 @@ a.pcardx:hover{border-color:var(--sky);transform:translateY(-2px)}
 .card3d .more{display:block;margin-top:8px;font-size:13.5px;line-height:1.5}
 .card3d .more[hidden]{display:none}
 .card3d .more b{color:var(--ink);font-weight:500}
+/* v34: pictures on highlight cards */
+.pcardx{padding:0;overflow:hidden}
+.pcardx>.px-top,.pcardx>b,.pcardx>p,.pcardx>.px-go{margin-left:16px;margin-right:16px}
+.pcardx>.px-top{margin-top:12px}
+.pcardx>.px-go{margin-bottom:14px}
+.px-img{display:block;aspect-ratio:16/9;overflow:hidden;background:linear-gradient(135deg,#123d66,#2a1640);border-bottom:1px solid var(--line)}
+.px-img img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;transition:transform .4s}
+.px-img.fit{background:#fff}
+.px-img.fit img{object-fit:contain;padding:10px;box-sizing:border-box}
+a.pcardx:hover .px-img img{transform:scale(1.04)}
