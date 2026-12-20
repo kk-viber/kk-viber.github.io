@@ -1,0 +1,35 @@
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// reveal on scroll
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12}):null;
+document.querySelectorAll('.reveal').forEach(el=>io?io.observe(el):el.classList.add('in'));
+// 3D tilt
+if(!reduce&&matchMedia('(hover:hover)').matches){
+  document.querySelectorAll('.card3d,.tile,.bdg').forEach(el=>{
+    el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      el.style.transform=`rotateX(${(.5-y)*10}deg) rotateY(${(x-.5)*12}deg) translateZ(6px)`;el.style.setProperty('--mx',x*100+'%');el.style.setProperty('--my',y*100+'%')});
+    el.addEventListener('pointerleave',()=>{el.style.transform=''});
+  });
+}
+// project filters
+const chips=document.querySelectorAll('.chips button');
+chips.forEach(b=>b.addEventListener('click',()=>{
+  chips.forEach(c=>c.setAttribute('aria-pressed',c===b));
+  const f=b.dataset.f;
+  document.querySelectorAll('.cards .card3d').forEach(c=>{c.hidden=!(f==='all'||c.dataset.k.split(' ').includes(f))});
+}));
+// 3D book
+const bk=document.querySelector('.book3d'),stage=document.querySelector('.stage');
+if(bk&&stage){
+  let ry=-28,rx=6,drag=false,sx=0,sy=0,vy=reduce?0:.18,last=performance.now();
+  const draw=()=>{bk.style.transform=`rotateY(${ry}deg) rotateX(${rx}deg)`};
+  stage.addEventListener('pointerdown',e=>{drag=true;sx=e.clientX;sy=e.clientY;vy=0;stage.setPointerCapture(e.pointerId)});
+  stage.addEventListener('pointermove',e=>{if(!drag)return;ry+=(e.clientX-sx)*.5;rx=Math.max(-25,Math.min(25,rx-(e.clientY-sy)*.3));sx=e.clientX;sy=e.clientY;draw()});
+  const up=()=>{if(drag){drag=false;vy=reduce?0:.18}};
+  stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
+  const flip=document.getElementById('flip');
+  if(flip)flip.addEventListener('click',()=>{ry=Math.round((ry+180)/180)*180-28;draw()});
+  const tick=t=>{const dt=Math.min(50,t-last);last=t;if(!drag&&vy){ry+=vy*dt/16;draw()}requestAnimationFrame(tick)};
+  requestAnimationFrame(tick);
+}
+}
