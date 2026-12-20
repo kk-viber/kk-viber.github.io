@@ -356,3 +356,12 @@ h3{font-size:17px;margin-bottom:4px}
 @media(min-width:980px){.tiles{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .stats strong{font-size:clamp(24px,3vw,34px)}
 .stats span{display:block;line-height:1.35;margin-top:4px}
+/* v23: projects from each role */
+.seeproj{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 12px;border:1px solid var(--sky);border-radius:999px;color:var(--sky);font-size:13.5px;font-weight:500;text-decoration:none;transition:background .2s,color .2s}
+.seeproj:hover,.seeproj:focus-visible{background:var(--sky);color:var(--deep)}
+.cofilter{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 14px;padding:10px 14px;border:1px solid var(--sky);border-radius:12px;background:rgba(143,211,255,.08);font-size:14.5px}
+.cofilter[hidden]{display:none}
+.cofilter button{background:none;border:1px solid var(--line);border-radius:999px;color:var(--ink);padding:4px 12px;font:inherit;font-size:13px;cursor:pointer}
+.cofilter button:hover{border-color:var(--pink);color:var(--pink)}
+.extlink{color:inherit;text-decoration:underline;text-decoration-color:var(--pink);text-underline-offset:3px}
+.card3d h3 .extlink{position:relative;z-index:2}

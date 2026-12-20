@@ -13,11 +13,18 @@ if(!reduce&&matchMedia('(hover:hover)').matches){
 }
 // project filters
 const chips=document.querySelectorAll('.chips button');
-chips.forEach(b=>b.addEventListener('click',()=>{
-  chips.forEach(c=>c.setAttribute('aria-pressed',c===b));
-  const f=b.dataset.f;
-  document.querySelectorAll('.cards .card3d').forEach(c=>{c.hidden=!(f==='all'||c.dataset.k.split(' ').includes(f))});
-}));
+const CONAME={tcs:'my time at TCS',deeprunner:'my time at DeepRunner.AI',encap:'my time at Encap Techno',gna:'my time at GNA University'};
+let cat='all',co='';
+const applyF=()=>{
+  document.querySelectorAll('.cards .card3d').forEach(c=>{c.hidden=!((cat==='all'||c.dataset.k.split(' ').includes(cat))&&(!co||c.dataset.co===co))});
+  document.querySelectorAll('.feature[data-co]').forEach(f=>{f.hidden=!!co&&f.dataset.co!==co});
+  const bar=document.getElementById('cofilter');
+  if(bar){bar.hidden=!co;if(co){const n=[...document.querySelectorAll('.card3d,.feature[data-co]')].filter(x=>x.dataset.co===co).length;bar.querySelector('span').textContent=`Showing ${n} projects from ${CONAME[co]||co}.`}}
+};
+chips.forEach(b=>b.addEventListener('click',()=>{chips.forEach(c=>c.setAttribute('aria-pressed',c===b));cat=b.dataset.f;applyF()}));
+const readHash=()=>{const m=location.hash.match(/^#co=([a-z]+)$/);co=m&&CONAME[m[1]]?m[1]:'';applyF()};
+if(chips.length){readHash();addEventListener('hashchange',readHash);
+  const cl=document.getElementById('coclear');if(cl)cl.addEventListener('click',()=>{history.replaceState(null,'',location.pathname);co='';applyF()});}
 // 3D book
 const bk=document.querySelector('.book3d'),stage=document.querySelector('.stage');
 if(bk&&stage){
