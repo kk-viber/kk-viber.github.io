@@ -274,3 +274,59 @@ footer p{margin:0;color:var(--soft)}
 .g-card summary::after{font-size:18px;line-height:1;padding:0 2px}
 /* v17: whole site at 80% of its earlier size (Kk, Dec 20) */
 html{zoom:.8}
+/* v18: compact boxes everywhere (Kk, Dec 20) */
+body{font-size:15.5px;line-height:1.5}
+section{padding-block:clamp(36px,5vw,64px)}
+.phead{padding-block:clamp(36px,6vw,72px) clamp(22px,3vw,36px)}
+.phead p{font-size:17px}
+h2{font-size:clamp(26px,3.4vw,38px)}
+h3{font-size:17px;margin-bottom:4px}
+.sub{margin-bottom:22px}
+.stats div{padding:16px 14px 18px}
+.stats strong{font-size:clamp(26px,3.4vw,38px)}
+.stats span{font-size:13.5px}
+.tiles{grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:12px}
+.tile{padding:16px;min-height:0;border-radius:14px;gap:6px}
+.tile b{font-size:18px}
+.tile span{font-size:14px}
+.cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px}
+.card3d{padding:16px;gap:6px;border-radius:14px}
+.card3d .glow{border-radius:14px}
+.card3d p{font-size:14.5px;line-height:1.5}
+.card3d .where{font-size:12.5px}
+.tags span{font-size:12px;padding:2px 8px}
+.feature{gap:22px;padding:clamp(16px,2.6vw,26px);border-radius:16px}
+.feature p,.feature li{font-size:15px}
+.job{grid-template-columns:200px minmax(0,1fr);gap:22px;padding:18px 0}
+.job li{font-size:15px;margin-bottom:2px}
+.when{font-size:13.5px}
+.when b{font-size:17px}
+.logo{width:42px;height:42px;border-radius:10px}
+.flag{width:32px;height:21px;margin-bottom:6px}
+.edu{gap:16px;padding:clamp(14px,2vw,20px);border-radius:14px}
+.edu .logo{width:56px;height:56px}
+.edu li{font-size:15px}
+.articles{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
+.article{border-radius:12px}
+.article .body{padding:12px 14px 14px;gap:5px}
+.article .body,.article span{font-size:14px}
+.skills{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
+.skill{padding:14px;border-radius:12px}
+.skill p{font-size:14px}
+.skillicons{gap:6px;margin-top:8px}
+.skillicons span{font-size:12.5px;padding:3px 9px 3px 4px;gap:6px}
+.skillicons img{width:18px;height:18px}
+.badges{grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:12px}
+.bdg{padding:14px 10px;gap:6px;border-radius:14px}
+.bdg img{width:84px;height:84px}
+.bdg b{font-size:14px}
+.bdg span{font-size:12.5px}
+.btn{min-height:42px;padding:0 18px;font-size:15px}
+.pcard{width:132px;height:132px}
+.lightbox img{max-width:min(80vw,480px);max-height:70vh}
+.g-card summary{padding:6px 12px;min-height:34px}
+.g-card summary b{font-size:14px}
+.g-card p{font-size:13.5px;padding:0 12px 10px}
+.g-ch .g-chap{padding:7px 12px;margin:6px 0 2px}
+.g-chap .ct{font-size:clamp(14px,1.5vw,17px)}
+@media(max-width:760px){.job{grid-template-columns:minmax(0,1fr);gap:10px}}
